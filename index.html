@@ -3,216 +3,241 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bradley Dash</title>
+  <meta name="theme-color" content="#ef8500">
+  <title>Geometry Dash</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px; background: #171326; color: white; font-family: system-ui, sans-serif; }
-    main { width: min(940px, 96vw); text-align: center; }
-    h1 { margin: 0 0 14px; color: #a9ff35; font-size: clamp(36px, 8vw, 72px); font-weight: 1000; letter-spacing: 2px; -webkit-text-stroke: 2px #17200c; text-shadow: 4px 4px #17200c, 7px 7px #fff3cb, 10px 11px #542b0c; }
-    .screen { overflow: hidden; border: 5px solid #542b0c; border-radius: 12px; background: #ef8500; background-image: linear-gradient(90deg, transparent 96%, #c85e00 96%), linear-gradient(transparent 96%, #c85e00 96%); background-size: 165px 112px; box-shadow: 0 12px #24180e, 0 20px 36px #0008; }
-    .view { min-height: 370px; padding: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-    [hidden] { display: none !important; }
-    .tagline { color: #fff2bd; font-weight: 800; text-shadow: 2px 3px #7f3900; }
-    .menu-row, .controls, .section-heading { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    button { color: white; font: inherit; cursor: pointer; }
-    .menu-button { display: grid; place-items: center; border: 5px solid #fff9d6; outline: 4px solid #17200c; box-shadow: 7px 8px #542b0c; transition: transform .12s, filter .12s; }
-    .menu-button:hover { filter: brightness(1.12); transform: translateY(-3px); }
-    .side-button { width: clamp(82px, 14vw, 120px); height: clamp(82px, 14vw, 120px); border-radius: 22px; background: linear-gradient(135deg, #30d9db 0 25%, #79e733 25% 75%, #30d9db 75%); font-size: clamp(38px, 7vw, 62px); text-shadow: 3px 4px #356b14; }
-    #playButton { width: clamp(145px, 23vw, 200px); height: clamp(145px, 23vw, 200px); border-radius: 28px; background: linear-gradient(135deg, #35dce1 0 23%, #81e832 23% 77%, #35dce1 77%); font-size: clamp(68px, 12vw, 100px); text-shadow: 4px 5px #38751a; }
-    .level-label, .money-pill { margin-top: 18px; padding: 7px 15px; border: 3px solid #fff4c4; border-radius: 8px; background: #8c4300; font-weight: 900; }
-    .money-pill { margin: 0; }
-    .section-heading { width: 100%; justify-content: space-between; }
-    .section-heading h2 { margin: 4px; text-shadow: 2px 3px #7f3900; }
-    .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 9px; width: 100%; margin: 8px 0 14px; max-height: 190px; overflow: auto; padding: 4px; }
-    .level-card, .block-card { min-height: 72px; padding: 8px; border: 3px solid #17243b; border-radius: 9px; background: #168fc0; box-shadow: 0 4px #653000; font-weight: 800; }
-    .level-card small, .block-card small { display: block; opacity: .9; }
-    .level-card.selected, .block-card.selected { outline: 3px solid #fff274; }
-    button:disabled { opacity: .52; cursor: not-allowed; }
-    .block-card { background: #207d35; }
-    .block-preview { display: inline-grid; place-items: center; width: 38px; height: 34px; margin-bottom: 3px; border: 3px solid #111b2b; border-radius: 5px; font-size: 21px; vertical-align: middle; }
-    canvas { display: block; width: 100%; max-width: 840px; border: 4px solid #fff4c4; border-radius: 8px; background: #152c56; touch-action: manipulation; }
-    .controls { gap: 10px; margin-top: 12px; }
-    .small-button { padding: 8px 13px; border: 3px solid #fff4c4; border-radius: 8px; background: #39851b; box-shadow: 0 4px #542b0c; font-weight: 800; }
-    .small-button:hover { background: #56a82b; }
-    #gameInfo { font-weight: 900; text-shadow: 1px 2px #542b0c; }
-    .hint { margin: 16px 4px 0; color: #d7d2e5; font-size: 14px; }
-    @media (max-width: 500px) { .view { padding: 10px; } .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 155px; } }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:16px; background:#171326; color:#fff; font-family:system-ui,sans-serif; }
+    main { width:min(960px,96vw); text-align:center; }
+    h1 { margin:0 0 14px; color:#a9ff35; font-size:clamp(34px,8vw,72px); font-weight:1000; letter-spacing:2px; -webkit-text-stroke:2px #17200c; text-shadow:4px 4px #17200c,7px 7px #fff3cb,10px 11px #542b0c; }
+    .screen { overflow:hidden; border:5px solid #542b0c; border-radius:12px; background:#ef8500; background-image:linear-gradient(90deg,transparent 96%,#c85e00 96%),linear-gradient(transparent 96%,#c85e00 96%); background-size:165px 112px; box-shadow:0 12px #24180e,0 20px 36px #0008; }
+    .view { min-height:360px; padding:14px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+    [hidden] { display:none !important; }
+    .tagline { color:#fff2bd; font-weight:800; text-shadow:2px 3px #7f3900; }
+    .row,.controls,.headrow { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; }
+    .menu { display:grid; place-items:center; border:5px solid #fff9d6; outline:4px solid #17200c; box-shadow:7px 8px #542b0c; cursor:pointer; color:white; }
+    .menu:hover { filter:brightness(1.12); transform:translateY(-2px); }
+    .side { width:clamp(76px,13vw,112px); height:clamp(76px,13vw,112px); border-radius:20px; background:linear-gradient(135deg,#30d9db 0 25%,#79e733 25% 75%,#30d9db 75%); font-size:clamp(35px,7vw,58px); }
+    #play { width:clamp(132px,22vw,190px); height:clamp(132px,22vw,190px); border-radius:26px; background:linear-gradient(135deg,#35dce1 0 23%,#81e832 23% 77%,#35dce1 77%); font-size:clamp(62px,12vw,94px); text-shadow:4px 5px #38751a; }
+    button { color:white; font:inherit; cursor:pointer; }
+    .pill { display:inline-block; padding:7px 12px; border:3px solid #fff4c4; border-radius:8px; background:#8c4300; font-weight:850; }
+    .headrow { width:100%; justify-content:space-between; }
+    .catalog { display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:8px; width:100%; max-height:155px; overflow:auto; margin:8px 0 12px; padding:4px; }
+    .card { min-height:58px; padding:7px; border:3px solid #17243b; border-radius:8px; background:#168fc0; font-weight:800; }
+    .card small { display:block; font-size:12px; }
+    .card.selected { outline:3px solid #fff274; }
+    .block-card { background:#207d35; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .small { padding:8px 12px; border:3px solid #fff4c4; border-radius:8px; background:#39851b; box-shadow:0 4px #542b0c; font-weight:800; }
+    .small:hover:not(:disabled) { background:#56a82b; }
+    canvas { display:block; width:100%; max-width:840px; height:auto; border:4px solid #fff4c4; border-radius:8px; background:#152c56; touch-action:manipulation; }
+    .controls { gap:8px; margin-top:10px; }
+    #hud { font-weight:900; text-shadow:1px 2px #542b0c; }
+    input { max-width:100%; padding:8px; border:2px solid #754100; border-radius:6px; }
+    .note { max-width:760px; margin:5px; font-size:13px; color:#fff2bd; }
+    .hint { margin:15px 4px 0; color:#d7d2e5; font-size:14px; }
+    dialog { width:min(460px,92vw); border:4px solid #fff4c4; border-radius:12px; background:#19345c; color:white; }
+    dialog::backdrop { background:#000a; }
+    #botList { max-height:55vh; overflow:auto; padding:0; list-style:none; text-align:left; }
+    #botList li,.map-item { margin:7px 0; padding:9px; border-radius:7px; background:#28527a; }
+    .map-item { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    @media(max-width:520px) { .view{min-height:320px;padding:10px}.catalog{grid-template-columns:repeat(2,minmax(0,1fr));max-height:135px}.headrow{justify-content:center} }
   </style>
 </head>
 <body>
 <main>
-  <h1>BRADLEY DASH</h1>
+  <h1>GEOMETRY DASH</h1>
   <section class="screen">
     <div id="lobby" class="view">
-      <p class="tagline">DASH, JUMP, COLLECT COINS!</p>
-      <div class="menu-row">
-        <button id="blocksButton" class="menu-button side-button" title="Levels and blocks" aria-label="Levels and blocks">▣</button>
-        <button id="playButton" class="menu-button" title="Play" aria-label="Play">▶</button>
-        <button id="soundButton" class="menu-button side-button" title="Toggle sound" aria-label="Toggle sound">♫</button>
+      <p class="tagline">JUMP • DODGE • BUILD • PLAY</p>
+      <div class="row">
+        <button id="levelsButton" class="menu side" aria-label="Levels and block shop" title="Levels and blocks">▣</button>
+        <button id="playButton" class="menu" aria-label="Play" title="Play">▶</button>
+        <button id="editorButton" class="menu side" aria-label="Create a map" title="Create a map">🛠</button>
       </div>
-      <div id="lobbyLevel" class="level-label">LEVEL 1</div>
-      <p id="lobbyMoney" class="money-pill">🪙 0 coins</p>
+      <div class="controls"><span id="currentLevel" class="pill">LEVEL 1</span><span id="wallet" class="pill">🪙 0 coins</span></div>
+      <div class="controls">
+        <button id="communityButton" class="small">Community Maps</button>
+        <button id="onlineButton" class="small">Practice Racers</button>
+        <button id="soundButton" class="small">♫ Sound on</button>
+      </div>
+      <p id="activityNote" class="note">Simulated bot activity: 100. This is not a live player count.</p>
     </div>
 
-    <div id="selectView" class="view" hidden>
-      <div class="section-heading"><h2>LEVELS &amp; BLOCK SHOP</h2><p id="shopMoney" class="money-pill">🪙 0 coins</p></div>
-      <strong>Complete a level by passing 5 spikes to unlock the next.</strong>
-      <div id="levelCatalog" class="catalog"></div>
-      <strong>Collect coins in a level to buy and equip blocks.</strong>
-      <div id="blockCatalog" class="catalog"></div>
-      <div class="controls"><button id="selectBack" class="small-button">Back to lobby</button></div>
+    <div id="levelsView" class="view" hidden>
+      <div class="headrow"><h2>LEVELS &amp; BLOCK SHOP</h2><span id="shopWallet" class="pill">🪙 0</span></div>
+      <p>Complete each level by passing five spikes to unlock the next.</p>
+      <div id="levelList" class="catalog"></div>
+      <strong>Use collected coins to buy and equip blocks.</strong>
+      <div id="blockList" class="catalog"></div>
+      <button id="levelsBack" class="small">Back to lobby</button>
+    </div>
+
+    <div id="editorView" class="view" hidden>
+      <h2>MAP EDITOR</h2>
+      <p class="note">Tap/click the grid to toggle a spike. Use pages for longer maps, then save and publish locally.</p>
+      <canvas id="editorCanvas" width="840" height="320" aria-label="Map editor"></canvas>
+      <div class="controls">
+        <button id="prevPage" class="small">◀ Page</button><span id="pageLabel" class="pill">Page 1</span><button id="nextPage" class="small">Page ▶</button>
+        <button id="clearPage" class="small">Clear page</button>
+      </div>
+      <div class="controls"><input id="mapName" maxlength="32" placeholder="Name your map" aria-label="Map name"><input id="creatorName" maxlength="20" placeholder="Creator name" aria-label="Creator name"><button id="publishMap" class="small">Save &amp; publish</button></div>
+      <div class="controls"><button id="editorBack" class="small">Back to lobby</button></div>
+      <p class="note">Publishing here saves the map on this device only. Shared publishing requires an online service.</p>
+    </div>
+
+    <div id="communityView" class="view" hidden>
+      <h2>COMMUNITY MAPS</h2>
+      <p class="note">Your published maps are stored on this device. Sample racer maps are practice demos.</p>
+      <div id="communityList" style="width:100%;max-height:280px;overflow:auto"></div>
+      <button id="communityBack" class="small">Back to lobby</button>
     </div>
 
     <div id="gameView" class="view" hidden>
-      <canvas id="game" width="840" height="320" aria-label="Jump over spikes and collect coins"></canvas>
-      <div class="controls">
-        <span id="gameInfo">Score: 0 • Coins: 0</span>
-        <button id="nextLevel" class="small-button" hidden>Next level</button>
-        <button id="gameBack" class="small-button">Lobby</button>
-        <button id="restart" class="small-button">Restart</button>
-      </div>
+      <canvas id="gameCanvas" width="840" height="320" aria-label="Jump over spikes and collect coins"></canvas>
+      <div class="controls"><strong id="hud">Score: 0 • Coins: 0</strong><button id="nextLevel" class="small" hidden>Next level</button><button id="gameBack" class="small">Lobby</button><button id="restart" class="small">Restart</button></div>
     </div>
   </section>
-  <p class="hint">Jump with Space, ↑, or tap. Pass 5 spikes to complete a level. Coins buy blocks.</p>
+  <p class="hint">Jump with Space, ↑, tap, or click. Pass 5 spikes to complete a level.</p>
 </main>
+
+<dialog id="onlineDialog">
+  <h2>Practice Racers</h2>
+  <p>These named racers are simulated bots, not real people connected to a server.</p>
+  <p id="botCountLabel" class="pill">Simulated bots: 100</p>
+  <ul id="botList"></ul>
+  <button id="closeOnline" class="small">Close</button>
+</dialog>
+
 <script>
 (() => {
+  'use strict';
   const $ = id => document.getElementById(id);
-  const canvas = $('game');
-  const ctx = canvas.getContext('2d');
-  const groundY = 260;
+  const gameCanvas = $('gameCanvas'), gameCtx = gameCanvas.getContext('2d');
+  const editorCanvas = $('editorCanvas'), editorCtx = editorCanvas.getContext('2d');
+  const GROUND = 260, LEVEL_COUNT = 18, PAGE_WIDTH = 840, TILE = 60;
   const themes = [
-    ['#1559aa','#09132b','#c33cff'],['#8c28bb','#190d35','#ff64eb'],['#dd6432','#36112b','#ffe064'],
-    ['#1c9ba0','#0c2940','#8dffcf'],['#e5a331','#53304d','#fff071'],['#54a9df','#182b62','#e6ffff'],
-    ['#ed4e29','#48102b','#ffd166'],['#38208b','#09051d','#b78cff'],['#07839d','#11123c','#ff4fd8'],
-    ['#4380a3','#182b61','#9bffff'],['#ff6d7f','#472759','#ffc857'],['#5012a0','#0a061b','#ff4de1'],
-    ['#107c5f','#092d2f','#8bffac'],['#4e2d7c','#180b2d','#d1a8ff'],['#de5a7d','#3e102d','#ffde7a'],
-    ['#4b7f9f','#112233','#a3f2ff'],['#d2811f','#56320d','#fff4a8'],['#0da58d','#0d243a','#62ffdf']
+    ['#1559aa','#09132b','#c33cff'],['#8c28bb','#190d35','#ff64eb'],['#dd6432','#36112b','#ffe064'],['#1c9ba0','#0c2940','#8dffcf'],['#e5a331','#53304d','#fff071'],['#54a9df','#182b62','#e6ffff'],['#ed4e29','#48102b','#ffd166'],['#38208b','#09051d','#b78cff'],['#07839d','#11123c','#ff4fd8'],['#4380a3','#182b61','#9bffff'],['#ff6d7f','#472759','#ffc857'],['#5012a0','#0a061b','#ff4de1'],['#107c5f','#092d2f','#8bffac'],['#4e2d7c','#180b2d','#d1a8ff'],['#de5a7d','#3e102d','#ffde7a'],['#4b7f9f','#112233','#a3f2ff'],['#d2811f','#56320d','#fff4a8'],['#0da58d','#0d243a','#62ffdf']
   ];
   const blocks = [
-    {face:'😀',color:'#08b4e8',price:0},{face:'🙂',color:'#18b83a',price:5},{face:'😐',color:'#f6ba16',price:10},
-    {face:'😠',color:'#ed3320',price:15},{face:'😈',color:'#ad30bc',price:20},{face:'😎',color:'#36bb27',price:25},
-    {face:'🤖',color:'#6da8cb',price:30},{face:'🤩',color:'#ec559b',price:35},{face:'👻',color:'#bab8ea',price:40},
-    {face:'🐸',color:'#43b840',price:45},{face:'👽',color:'#42c884',price:50},{face:'🤠',color:'#a86932',price:60},
-    {face:'🔥',color:'#ff7d2a',price:70},{face:'💎',color:'#5de7ff',price:80},{face:'⚡',color:'#e1ff3d',price:90},
-    {face:'🦊',color:'#ff8d3a',price:110}
+    {face:'😀',color:'#08b4e8',price:0},{face:'🙂',color:'#18b83a',price:5},{face:'😐',color:'#f6ba16',price:10},{face:'😠',color:'#ed3320',price:15},{face:'😈',color:'#ad30bc',price:20},{face:'😎',color:'#36bb27',price:25},{face:'🤖',color:'#6da8cb',price:30},{face:'🤩',color:'#ec559b',price:35},{face:'👻',color:'#bab8ea',price:40},{face:'🐸',color:'#43b840',price:45},{face:'👽',color:'#42c884',price:50},{face:'🤠',color:'#a86932',price:60},{face:'🔥',color:'#ff7d2a',price:70},{face:'💎',color:'#5de7ff',price:80},{face:'⚡',color:'#e1ff3d',price:90},{face:'🦊',color:'#ff8d3a',price:110}
   ];
-  const levelCount = themes.length;
-  function readSave() {
+  const botNames = ['NovaLime','PixelComet','TurboFox','SkyRunner','CloudCrafter','LunaLeap','CactusDash','RocketBerry','NeonPanda','MintMeteor','StarSkip','BlueBlitz','SunnyCircuit','VelvetVortex','CrimsonKite','EchoRunner','FrostySpark','MarbleMoon','JellyJet','CopperCloud','ZippyZen','PrismPilot','MangoMotion','CosmicKoala','SilverSprout','OrbitOwl','DoodleDash','RubyRacer','PixelPuff','BambooBoost'];
+  const sampleMaps = [
+    {id:'sample1',name:'Neon Steps',creator:'NovaLime',items:[{x:520,type:'spike'},{x:900,type:'spike'},{x:1300,type:'coin'},{x:1580,type:'spike'},{x:2050,type:'spike'}],length:2500},
+    {id:'sample2',name:'Comet Run',creator:'PixelComet',items:[{x:500,type:'coin'},{x:760,type:'spike'},{x:1120,type:'spike'},{x:1470,type:'coin'},{x:1800,type:'spike'},{x:2230,type:'spike'}],length:2700},
+    {id:'sample3',name:'Foxfire Trail',creator:'TurboFox',items:[{x:560,type:'spike'},{x:880,type:'coin'},{x:1150,type:'spike'},{x:1550,type:'spike'},{x:1920,type:'coin'},{x:2200,type:'spike'}],length:2600}
+  ];
+  const player = {x:115,y:GROUND-52,w:52,h:52,vy:0,grounded:true,anim:0,squash:0};
+
+  function loadSave() {
     try {
-      const d = JSON.parse(localStorage.getItem('bradleyDashSave') || '{}');
+      const d = JSON.parse(localStorage.getItem('geometryDashSave') || '{}');
       const owned = Array.isArray(d.owned) ? d.owned.filter(i => Number.isInteger(i) && i >= 0 && i < blocks.length) : [];
-      return { money: Math.max(0, Number(d.money) || 0), unlocked: Math.max(1, Math.min(levelCount, Number(d.unlocked) || 1)), owned: [...new Set([0,...owned])], equipped: Number.isInteger(d.equipped) && owned.includes(d.equipped) ? d.equipped : 0 };
+      return {money:Math.max(0,Number(d.money)||0),unlocked:Math.max(1,Math.min(LEVEL_COUNT,Number(d.unlocked)||1)),owned:[...new Set([0,...owned])],equipped:Number.isInteger(d.equipped)&&owned.includes(d.equipped)?d.equipped:0};
     } catch { return {money:0,unlocked:1,owned:[0],equipped:0}; }
   }
-  const save = readSave();
-  const player = {x:110,y:groundY-52,w:52,h:52,vy:0,onGround:true,anim:0,squash:0};
-  let screen='lobby', selectedLevel=1, score=0, coinsThisRun=0, speed=6.5, lastTime=0, audio=null, soundOn=true, obstacles=[], coins=[], coinTimer=0, gameEnded=false, won=false;
+  function readMaps() { try { const a=JSON.parse(localStorage.getItem('geometryDashMaps')||'[]'); return Array.isArray(a)?a.filter(m=>m&&typeof m.name==='string'&&Array.isArray(m.items)):[]; } catch { return []; } }
+  const save = loadSave();
+  let publishedMaps = readMaps();
+  let screen = 'lobby', selectedLevel = 1, score = 0, runCoins = 0, passed = 0;
+  let speed = 6.5, lastTime = 0, raf = 0, audio = null, soundOn = true, obstacles = [], coins = [], gameEnded = false, didWin = false;
+  let activeMap = null, editorItems = [], editorPage = 0, simulatedBotCount = 100;
 
-  function persist(){ try{localStorage.setItem('bradleyDashSave',JSON.stringify(save));}catch{} updateMoney(); }
-  function updateMoney(){ $('lobbyMoney').textContent=`🪙 ${save.money} coins`; $('shopMoney').textContent=`🪙 ${save.money} coins`; }
-  function tone(freq,duration=.13,type='sine',volume=.1,endFreq=null){
-    if(!soundOn)return;
-    try{
-      audio ||= new (window.AudioContext||window.webkitAudioContext)();
-      if(audio.state==='suspended')audio.resume();
-      const o=audio.createOscillator(),g=audio.createGain(),now=audio.currentTime;
-      o.type=type;o.frequency.setValueAtTime(freq,now);
-      if(endFreq)o.frequency.exponentialRampToValueAtTime(endFreq,now+duration);
-      g.gain.setValueAtTime(volume,now);g.gain.exponentialRampToValueAtTime(.001,now+duration);
-      o.connect(g);g.connect(audio.destination);o.start(now);o.stop(now+duration);
-    }catch{}
+  function safeStore(key,value) { try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch { return false; } }
+  function persist() { safeStore('geometryDashSave',save); updateWallet(); }
+  function updateWallet() { $('wallet').textContent=`🪙 ${save.money} coins`; $('shopWallet').textContent=`🪙 ${save.money} coins`; }
+  function tone(freq,duration=.12,type='sine',volume=.08) {
+    if (!soundOn) return;
+    try { audio ||= new (window.AudioContext||window.webkitAudioContext)(); if(audio.state==='suspended')audio.resume(); const o=audio.createOscillator(),g=audio.createGain(); o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration); } catch {}
   }
-  function show(view){
-    screen=view;$('lobby').hidden=view!=='lobby';$('selectView').hidden=view!=='select';$('gameView').hidden=view!=='game';
-    if(view==='select')renderCatalogs();
-    if(view==='lobby'){$('lobbyLevel').textContent=`LEVEL ${selectedLevel}`;updateMoney();}
+  function stopLoop() { if (raf) cancelAnimationFrame(raf); raf=0; }
+  function show(name) {
+    stopLoop(); screen=name;
+    $('lobby').hidden=name!=='lobby'; $('levelsView').hidden=name!=='levels'; $('editorView').hidden=name!=='editor'; $('communityView').hidden=name!=='community'; $('gameView').hidden=name!=='game';
+    if(name==='lobby'){ $('currentLevel').textContent=`LEVEL ${selectedLevel}`; updateWallet(); }
+    if(name==='levels') renderShop();
+    if(name==='editor') drawEditor();
+    if(name==='community') renderCommunity();
   }
-  function renderCatalogs(){
-    const levels=$('levelCatalog');levels.replaceChildren();
-    for(let n=1;n<=levelCount;n++){
-      const b=document.createElement('button');b.className='level-card'+(n===selectedLevel?' selected':'');b.disabled=n>save.unlocked;
-      b.innerHTML=n>save.unlocked?`🔒 Level ${n}<small>Complete Level ${n-1}</small>`:`🎮 Level ${n}<small>${n===save.unlocked?'Ready to play':'Unlocked'}</small>`;
-      b.addEventListener('click',()=>{if(n>save.unlocked)return;selectedLevel=n;$('lobbyLevel').textContent=`LEVEL ${n}`;tone(620,.1);startGame();});levels.appendChild(b);
+  function renderShop() {
+    const levels=$('levelList'); levels.replaceChildren();
+    for(let n=1;n<=LEVEL_COUNT;n++){
+      const b=document.createElement('button'); b.className='card'+(n===selectedLevel?' selected':''); b.disabled=n>save.unlocked;
+      b.innerHTML=n>save.unlocked?`🔒 Level ${n}<small>Complete Level ${n-1}</small>`:`Level ${n}<small>${n===save.unlocked?'Ready':'Unlocked'}</small>`;
+      b.onclick=()=>{if(n>save.unlocked)return;selectedLevel=n;$('currentLevel').textContent=`LEVEL ${n}`;startGame();}; levels.appendChild(b);
     }
-    const shop=$('blockCatalog');shop.replaceChildren();
+    const list=$('blockList');list.replaceChildren();
     blocks.forEach((block,i)=>{
-      const owned=save.owned.includes(i),equipped=save.equipped===i,b=document.createElement('button');
-      b.className='block-card'+(equipped?' selected':'');b.disabled=!owned&&save.money<block.price;
-      b.innerHTML=`<span class="block-preview" style="background:${block.color}">${block.face}</span><small>${equipped?'Equipped':owned?'Owned':`🪙 ${block.price}`}</small>`;
-      b.addEventListener('click',()=>{
-        if(owned){save.equipped=i;tone(660,.1);}else if(save.money>=block.price){save.money-=block.price;save.owned.push(i);save.equipped=i;tone(880,.16,'sine',.12,1150);}else return;
-        persist();renderCatalogs();
-      });shop.appendChild(b);
-    });updateMoney();
+      const owned=save.owned.includes(i),b=document.createElement('button');b.className='card block-card'+(save.equipped===i?' selected':'');b.disabled=!owned&&save.money<block.price;
+      b.innerHTML=`<span style="font-size:23px">${block.face}</span><small>${save.equipped===i?'Equipped':owned?'Equip':`🪙 ${block.price}`}</small>`;
+      b.onclick=()=>{if(owned)save.equipped=i;else if(save.money>=block.price){save.money-=block.price;save.owned.push(i);save.equipped=i;}else return;persist();renderShop();tone(700);};list.appendChild(b);
+    }); updateWallet();
   }
-  function startGame(){
-    try{audio ||= new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();}catch{}
-    score=0;coinsThisRun=0;speed=6.5+(selectedLevel-1)*.5;obstacles=[{x:560,passed:false},{x:1040,passed:false}];coins=[];coinTimer=0;
-    player.y=groundY-player.h;player.vy=0;player.onGround=true;player.anim=0;player.squash=0;gameEnded=false;won=false;lastTime=0;
-    $('nextLevel').hidden=true;$('gameInfo').textContent=`Score: 0 • 🪙 0 • Level ${selectedLevel}`;show('game');tone(520,.12,'sine',.09);requestAnimationFrame(loop);
+  function startGame(map=null) {
+    stopLoop(); activeMap=map; score=0;runCoins=0;passed=0;gameEnded=false;didWin=false;speed=6.5+(selectedLevel-1)*.35;
+    obstacles=[];coins=[];
+    if(map){ for(const item of map.items){ if(item.type==='spike')obstacles.push({x:item.x,passed:false}); else if(item.type==='coin')coins.push({x:item.x,y:item.y||GROUND-125,phase:item.x}); } }
+    else { obstacles=[{x:520,passed:false},{x:1000,passed:false}]; coins=[{x:350,y:GROUND-125,phase:0},{x:780,y:GROUND-100,phase:2}]; }
+    player.y=GROUND-player.h;player.vy=0;player.grounded=true;player.anim=0;player.squash=0;lastTime=0;
+    $('nextLevel').hidden=true; $('hud').textContent=`Score 0/5 • 🪙 0 • Level ${selectedLevel}`; show('game'); tone(520,.1); raf=requestAnimationFrame(gameLoop);
   }
-  function jump(){if(screen!=='game'||gameEnded||!player.onGround)return;player.vy=-13;player.onGround=false;player.squash=0;tone(360,.18,'square',.12,760);}
-  function drawBackground(){
-    const [top,bottom,accent]=themes[(selectedLevel-1)%themes.length],g=ctx.createLinearGradient(0,0,0,groundY);
-    g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,groundY);
-    ctx.fillStyle='#090b16';ctx.fillRect(0,groundY,canvas.width,canvas.height-groundY);ctx.fillStyle=accent;ctx.fillRect(0,groundY,canvas.width,4);
+  function jump(){if(screen!=='game'||gameEnded||!player.grounded)return;player.vy=-13;player.grounded=false;player.squash=0;tone(420,.15,'square',.09);}
+  function drawBackground(ctx,w,h) { const [top,bottom,accent]=themes[(selectedLevel-1)%themes.length],g=ctx.createLinearGradient(0,0,0,GROUND);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(0,0,w,GROUND);ctx.fillStyle='#090b16';ctx.fillRect(0,GROUND,w,h-GROUND);ctx.fillStyle=accent;ctx.fillRect(0,GROUND,w,4); }
+  function drawSpike(ctx,x) {ctx.fillStyle=themes[(selectedLevel-1)%themes.length][2];for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(x+i*12,GROUND);ctx.lineTo(x+i*12+6,GROUND-42);ctx.lineTo(x+i*12+12,GROUND);ctx.fill();}}
+  function drawBlock(ctx) {const b=blocks[save.equipped]||blocks[0],air=!player.grounded,tilt=air?(player.vy<0?-.13:.1):0;ctx.save();ctx.translate(player.x+26,player.y+26);ctx.rotate(tilt);ctx.scale(air?(player.vy<0?1.08:.96):1,air?(player.vy<0?.92:1.04):1);ctx.fillStyle=b.color;ctx.fillRect(-26,-26,52,52);ctx.strokeStyle='#101522';ctx.lineWidth=5;ctx.strokeRect(-26,-26,52,52);ctx.font='33px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.face,0,1);ctx.restore();}
+  function drawCoin(ctx,c,time) {const x=c.x+12,y=c.y+Math.sin(time/140+(c.phase||0))*4;ctx.fillStyle='#ffd52e';ctx.strokeStyle='#fff3a1';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#8c4b00';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('$',x,y);}
+  function drawGame(time=performance.now()) {
+    const w=gameCanvas.width,h=gameCanvas.height;gameCtx.clearRect(0,0,w,h);drawBackground(gameCtx,w,h);
+    const air=!player.grounded, bob=player.grounded?Math.sin(player.anim*.2)*2:0;
+    const height=Math.max(0,GROUND-player.y-player.h);gameCtx.fillStyle=`rgba(0,0,0,${Math.max(.05,.22-height/700)})`;gameCtx.beginPath();gameCtx.ellipse(player.x+26,GROUND+2,Math.max(8,22-height/10),5,0,0,Math.PI*2);gameCtx.fill();
+    const oldY=player.y;player.y+=bob;drawBlock(gameCtx);player.y=oldY;
+    for(const o of obstacles)drawSpike(gameCtx,player.x+o.x);
+    for(const c of coins)drawCoin(gameCtx,{...c,x:player.x+c.x-distanceForMap()},time);
+    gameCtx.fillStyle='white';gameCtx.font='bold 18px system-ui';gameCtx.textAlign='left';gameCtx.fillText(`Score ${score}  •  🪙 ${runCoins}  •  Level ${selectedLevel}`,14,26);
+    if(gameEnded){gameCtx.fillStyle='#000a';gameCtx.fillRect(0,0,w,h);gameCtx.textAlign='center';gameCtx.fillStyle='white';gameCtx.font='bold 36px system-ui';gameCtx.fillText(didWin?'LEVEL COMPLETE!':'GAME OVER',w/2,135);gameCtx.font='18px system-ui';gameCtx.fillText(`Score: ${score}  •  Coins: ${runCoins}`,w/2,174);gameCtx.textAlign='left';}
   }
-  function drawPlayer(){
-    const block=blocks[save.equipped],air=!player.onGround,bob=player.onGround?Math.sin(player.anim*.22)*2:0;
-    const sx=air?(player.vy<0?1.1:.95):1+player.squash*.15,sy=air?(player.vy<0?.9:1.06):1-player.squash*.12,tilt=air?(player.vy<0?-.14:.12):0;
-    ctx.save();ctx.translate(player.x+player.w/2,player.y+player.h/2+bob);ctx.rotate(tilt);ctx.scale(sx,sy);
-    ctx.fillStyle=block.color;ctx.fillRect(-26,-26,52,52);ctx.strokeStyle='#101522';ctx.lineWidth=5;ctx.strokeRect(-26,-26,52,52);
-    ctx.font='34px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(block.face,0,1);ctx.restore();
+  let worldDistance=0;
+  function distanceForMap(){return worldDistance;}
+  function collectCoin(c){const x=player.x+c.x-worldDistance+12,y=c.y+Math.sin(performance.now()/140+(c.phase||0))*4,px=Math.max(player.x,Math.min(x,player.x+player.w)),py=Math.max(player.y,Math.min(y,player.y+player.h));return(x-px)**2+(y-py)**2<16**2;}
+  function endGame(won){gameEnded=true;didWin=won;if(won&&!activeMap){save.unlocked=Math.max(save.unlocked,Math.min(LEVEL_COUNT,selectedLevel+1));persist();$('nextLevel').hidden=selectedLevel>=LEVEL_COUNT;}tone(won?850:145,.2,won?'sine':'sawtooth');drawGame();}
+  function gameLoop(time){if(screen!=='game'||gameEnded)return;const dt=lastTime?Math.min((time-lastTime)/16.67,2):1;lastTime=time;player.anim+=dt;player.squash=Math.max(0,player.squash-.08*dt);player.vy+=.82*dt;player.y+=player.vy*dt;
+    if(player.y+player.h>=GROUND){if(!player.grounded&&player.vy>2){player.squash=1;tone(180,.06,'triangle',.05);}player.y=GROUND-player.h;player.vy=0;player.grounded=true;}
+    const move=speed*dt;worldDistance+=move;
+    obstacles.forEach(o=>{o.x-=move;});coins.forEach(c=>{c.x-=move;});
+    coins=coins.filter(c=>{if(collectCoin(c)){runCoins++;save.money++;persist();tone(920,.1,'sine',.1);return false;}return c.x>-60;});
+    for(const o of obstacles){const sx=player.x+o.x,hitX=player.x+player.w-8>sx+4&&player.x+8<sx+44,hitY=player.y+player.h-5>GROUND-42;if(hitX&&hitY){endGame(false);return;}if(!o.passed&&sx+48<player.x){o.passed=true;score++;passed++;tone(700,.07);if(!activeMap&&passed>=5){endGame(true);return;}}}
+    obstacles=obstacles.filter(o=>o.x>-80);
+    if(!activeMap){const last=obstacles[obstacles.length-1];if(!last||last.x<900)obstacles.push({x:last?last.x+480:1050,passed:false});const lastCoin=coins[coins.length-1];if(!lastCoin||lastCoin.x<760)coins.push({x:lastCoin?lastCoin.x+330:800,y:[GROUND-100,GROUND-140,GROUND-115][score%3],phase:score});}
+    else if(obstacles.length===0&&coins.length===0&&worldDistance>(activeMap.length||2300)+850){endGame(true);return;}
+    $('hud').textContent=`Score ${score}${activeMap?'':'/5'} • 🪙 ${runCoins} • Level ${selectedLevel}`;drawGame(time);raf=requestAnimationFrame(gameLoop);
   }
-  function drawSpike(x){
-    ctx.fillStyle=themes[(selectedLevel-1)%themes.length][2];
-    for(let i=0;i<4;i++){const sx=x+i*12;ctx.beginPath();ctx.moveTo(sx,groundY);ctx.lineTo(sx+6,groundY-42);ctx.lineTo(sx+12,groundY);ctx.closePath();ctx.fill();}
-  }
-  function drawCoin(c,time){
-    const x=c.x+12,y=c.y+Math.sin(time/140+c.phase)*4;ctx.save();ctx.shadowColor='#ffd83d';ctx.shadowBlur=12;
-    const g=ctx.createRadialGradient(x-4,y-5,2,x,y,15);g.addColorStop(0,'#fff8a6');g.addColorStop(.55,'#ffd52e');g.addColorStop(1,'#e78900');ctx.fillStyle=g;
-    ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff3a1';ctx.lineWidth=2;ctx.stroke();
-    ctx.fillStyle='#9c5700';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('$',x,y+1);ctx.restore();
-  }
-  function draw(){
-    if(screen!=='game')return;ctx.clearRect(0,0,canvas.width,canvas.height);drawBackground();drawPlayer();
-    obstacles.forEach(o=>drawSpike(o.x));coins.forEach(c=>drawCoin(c,performance.now()));
-    ctx.fillStyle='white';ctx.font='bold 18px system-ui';ctx.textAlign='left';ctx.fillText(`Score: ${score}   🪙 ${coinsThisRun}   Level: ${selectedLevel}`,16,27);
-    if(gameEnded){ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.textAlign='center';ctx.fillStyle='white';ctx.font='bold 36px system-ui';ctx.fillText(won?'LEVEL COMPLETE!':'GAME OVER',canvas.width/2,140);ctx.font='19px system-ui';ctx.fillText(`Score: ${score} • Coins collected: ${coinsThisRun}`,canvas.width/2,176);ctx.fillText(won?'Next level unlocked!':'Try again to complete this level',canvas.width/2,208);ctx.textAlign='left';}
-  }
-  function collect(c){const x=c.x+12,y=c.y,px=Math.max(player.x,Math.min(x,player.x+player.w)),py=Math.max(player.y,Math.min(y,player.y+player.h));return(x-px)**2+(y-py)**2<16**2;}
-  function finish(victory){
-    gameEnded=true;won=victory;
-    if(victory){save.unlocked=Math.min(levelCount,Math.max(save.unlocked,selectedLevel+1));persist();$('nextLevel').hidden=selectedLevel>=levelCount;tone(760,.2,'sine',.12,1100);}
-    else tone(140,.28,'sawtooth',.12,55);
-    draw();
-  }
-  function loop(time){
-    if(screen!=='game'||gameEnded)return;const dt=lastTime?Math.min((time-lastTime)/16.67,2):1;lastTime=time;
-    player.anim+=dt;player.squash=Math.max(0,player.squash-.09*dt);player.vy+=.82*dt;player.y+=player.vy*dt;
-    if(player.y+player.h>=groundY){if(!player.onGround&&player.vy>2){player.squash=1;tone(180,.07,'triangle',.05,110);}player.y=groundY-player.h;player.vy=0;player.onGround=true;}
-    const travel=speed*dt;obstacles.forEach(o=>o.x-=travel);coins.forEach(c=>c.x-=travel);
-    let last=obstacles[obstacles.length-1];if(!last||last.x<canvas.width-360)obstacles.push({x:last?last.x+480:canvas.width+100,passed:false});
-    coinTimer-=travel;if(coinTimer<=0){const heights=[groundY-95,groundY-125,groundY-105];coins.push({x:canvas.width-120,y:heights[coins.length%heights.length],phase:coins.length*1.8});coinTimer=350;}
-    coins=coins.filter(c=>{if(collect(c)){coinsThisRun++;save.money++;persist();tone(900,.12,'sine',.12,1250);return false;}return c.x>-40;});
-    for(const o of obstacles){
-      const overlapX=player.x+player.w-8>o.x+5&&player.x+8<o.x+43,overlapY=player.y+player.h-5>groundY-42;
-      if(overlapX&&overlapY){finish(false);return;}
-      if(!o.passed&&o.x+48<player.x){o.passed=true;score++;tone(700,.08,'sine',.07);if(score>=5){finish(true);return;}}
-    }
-    obstacles=obstacles.filter(o=>o.x>-60);$('gameInfo').textContent=`Score: ${score} • 🪙 ${coinsThisRun} • Level ${selectedLevel}`;draw();requestAnimationFrame(loop);
-  }
-  $('playButton').addEventListener('click',startGame);
-  $('restart').addEventListener('click',()=>{tone(540,.08);startGame();});
-  $('blocksButton').addEventListener('click',()=>{tone(620,.1);show('select');});
-  $('selectBack').addEventListener('click',()=>{tone(440,.08);show('lobby');});
-  $('gameBack').addEventListener('click',()=>{tone(440,.08);show('lobby');});
-  $('nextLevel').addEventListener('click',()=>{if(selectedLevel<save.unlocked){selectedLevel++;$('lobbyLevel').textContent=`LEVEL ${selectedLevel}`;tone(660,.1);startGame();}});
-  $('soundButton').addEventListener('click',e=>{if(soundOn){tone(440,.08);soundOn=false;}else{soundOn=true;tone(660,.1);}e.currentTarget.textContent=soundOn?'♫':'🔇';});
-  canvas.addEventListener('pointerdown',jump);
-  window.addEventListener('keydown',e=>{if(screen==='game'&&(e.code==='Space'||e.code==='ArrowUp')){e.preventDefault();jump();}});
-  updateMoney();
+  function drawEditor(){const c=editorCanvas,ctx=editorCtx;ctx.clearRect(0,0,c.width,c.height);drawBackground(ctx);const offset=editorPage*PAGE_WIDTH;ctx.strokeStyle='rgba(255,255,255,.2)';for(let x=0;x<=c.width;x+=TILE){ctx.beginPath();ctx.moveTo(x,65);ctx.lineTo(x,GROUND);ctx.stroke();}ctx.fillStyle='white';ctx.font='bold 17px system-ui';ctx.fillText(`MAP EDITOR • Page ${editorPage+1}`,14,26);ctx.font='14px system-ui';ctx.fillText('Tap a tile to add/remove a spike',14,48);for(const item of editorItems){const x=item.x-offset;if(x>=-60&&x<c.width){if(item.type==='spike')drawSpike(ctx,x);else drawCoin(ctx,{x:x-12,y:item.y||GROUND-120,phase:0},performance.now());}}}
+  function setEditorPage(n){editorPage=Math.max(0,Math.min(9,n));$('pageLabel').textContent=`Page ${editorPage+1}`;drawEditor();}
+  function toggleEditorSpike(x){const worldX=Math.max(TILE*6,Math.round((editorPage*PAGE_WIDTH+x)/TILE)*TILE);const found=editorItems.findIndex(i=>i.type==='spike'&&Math.abs(i.x-worldX)<TILE/2);if(found>=0)editorItems.splice(found,1);else editorItems.push({x:worldX,type:'spike'});editorItems.sort((a,b)=>a.x-b.x);drawEditor();}
+  function publish(){const name=$('mapName').value.trim(),creator=$('creatorName').value.trim()||'Dash player';if(!name){$('mapName').focus();alert('Please name your map first.');return;}if(!editorItems.some(i=>i.type==='spike')){alert('Add at least one spike before publishing.');return;}const map={id:`map-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,name,creator,items:editorItems.map(i=>({...i})),length:Math.max(1800,...editorItems.map(i=>i.x+700)),createdAt:Date.now()};publishedMaps.unshift(map);publishedMaps=publishedMaps.slice(0,40);if(!safeStore('geometryDashMaps',publishedMaps)){publishedMaps.shift();alert('Could not save this map. Your browser storage may be full.');return;}tone(800,.15);alert('Map published on this device. Other devices need an online backend to see it.');}
+  function renderCommunity(){const list=$('communityList');list.replaceChildren();const all=[...publishedMaps,...sampleMaps];if(!all.length){list.textContent='No maps yet. Build one with the tools button!';return;}all.forEach((map,index)=>{const row=document.createElement('div');row.className='map-item';const text=document.createElement('span');text.textContent=`${map.name} — by ${map.creator}${index>=publishedMaps.length?' (practice demo)':''}`;const play=document.createElement('button');play.className='small';play.textContent='Play map';play.onclick=()=>startGame(map);row.append(text,play);if(index<publishedMaps.length){const del=document.createElement('button');del.className='small';del.textContent='Delete';del.onclick=()=>{publishedMaps=publishedMaps.filter(m=>m.id!==map.id);safeStore('geometryDashMaps',publishedMaps);renderCommunity();};row.append(del);}list.appendChild(row);});}
+  function renderBots(){const ul=$('botList');ul.replaceChildren();botNames.forEach((name,i)=>{const li=document.createElement('li');li.textContent=`${name} — practice racer • Level ${(i%LEVEL_COUNT)+1}`;ul.appendChild(li);});$('botCountLabel').textContent=`Simulated bots: ${simulatedBotCount}`;}
+
+  $('playButton').onclick=()=>startGame();
+  $('levelsButton').onclick=()=>show('levels');
+  $('editorButton').onclick=()=>{editorItems=[];editorPage=0;$('mapName').value='';show('editor');};
+  $('communityButton').onclick=()=>show('community');
+  $('soundButton').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫ Sound on':'🔇 Sound off';if(soundOn)tone(650);};
+  $('levelsBack').onclick=()=>show('lobby');$('editorBack').onclick=()=>show('lobby');$('communityBack').onclick=()=>show('lobby');
+  $('prevPage').onclick=()=>setEditorPage(editorPage-1);$('nextPage').onclick=()=>setEditorPage(editorPage+1);
+  $('clearPage').onclick=()=>{const left=editorPage*PAGE_WIDTH;editorItems=editorItems.filter(i=>i.x<left||i.x>=left+PAGE_WIDTH);drawEditor();};
+  $('publishMap').onclick=publish;
+  editorCanvas.addEventListener('pointerdown',e=>{const r=editorCanvas.getBoundingClientRect();const x=(e.clientX-r.left)*editorCanvas.width/r.width;if((e.clientY-r.top)*editorCanvas.height/r.height<GROUND) return;toggleEditorSpike(x);});
+  $('gameBack').onclick=()=>show('lobby');$('restart').onclick=()=>startGame(activeMap);$('nextLevel').onclick=()=>{if(selectedLevel<save.unlocked){selectedLevel++;startGame();}};
+  $('onlineButton').onclick=()=>{renderBots();$('onlineDialog').showModal();};$('closeOnline').onclick=()=>$('onlineDialog').close();
+  $('gameCanvas').addEventListener('pointerdown',jump);
+  window.addEventListener('keydown',e=>{if(screen==='game'&&(e.code==='Space'||e.code==='ArrowUp')){e.preventDefault();jump();}else if(screen==='editor'&&e.code==='ArrowRight')setEditorPage(editorPage+1);else if(screen==='editor'&&e.code==='ArrowLeft')setEditorPage(editorPage-1);});
+
+  // Demonstration bot activity intentionally runs while the page is open, including in the lobby.
+  // It is explicitly labeled simulated and is not a real server/player count.
+  setInterval(()=>{simulatedBotCount++;$('activityNote').textContent=`Simulated bot activity: ${simulatedBotCount}. This is not a live player count.`;if($('onlineDialog').open)$('botCountLabel').textContent=`Simulated bots: ${simulatedBotCount}`;},20000);
+  updateWallet();
 })();
 </script>
 </body>
